@@ -1,3 +1,7 @@
+if (localStorage.getItem("token") !== null) {
+    window.location.href = "index.html";
+  }
+  
 const registerForm = document.getElementById("register-form");
 const registerError = document.getElementById("register-error");
 const registerResult = document.getElementById("register-result");
