@@ -51,6 +51,12 @@
             <div id="users-list"></div>
         </section>
 
+        <section>
+            <h2>Gestion des commandes</h2>
+            <p id="admin-orders-error" class="error-msg"></p>
+            <div id="admin-orders-list"></div>
+        </section>
+
         <template id="closure-template">
             <article class="card">
                 <p>Date : <span class="closure-date"></span></p>
@@ -61,13 +67,26 @@
 
         <template id="user-template">
             <article class="card">
-                <p><strong>Utilisateur :</strong> <span class="user-username"></span> (<span class="user-role"></span>)
-                </p>
+                <p>Utilisateur #<span class="user-id"></span> : <span class="user-username"></span>
+                    (<span class="user-role"></span>)</p>
+                
                 <p class="user-status"></p>
                 <button type="button" class="toggle-block-btn"></button>
             </article>
         </template>
-    </main>
+
+        <template id="admin-order-template">
+            <article class="card">
+                <h3>Commande n°<span class="order-id"></span> (Utilisateur #<span class="order-user-id"></span>)</h3>
+                <p>Retrait prévu : <span class="order-pickup"></span></p>
+                <p>Contenu : <span class="order-items"></span></p>
+                <p>Total : <span class="order-total"></span> €</p>
+                <label>
+                    Statut :
+                    <select class="order-status-select"></select>
+                </label>
+            </article>
+        </template>
     </main>
 
     <script src="js/api.js"></script>
