@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pol-eat-heck | Panier</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <a href="index.html">Pol-eat-heck</a>
+
+        <nav>
+            <a href="menus.html">Menus</a>
+            <a href="products.html">Produits</a>
+            <a href="cart.html" class="user-only">Panier</a>
+            <a href="account.html" class="user-only">Compte</a>
+            <a href="admin.html" class="admin-only">Administration</a>
+            <a href="login.html" class="guest-only">Connexion</a>
+            <button id="logout-btn" class="user-only">Déconnexion</button>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Panier</h1>
+
+        <section>
+            <div id="cart-items"></div>
+            <p>Total : <span id="cart-total">0.00</span> €</p>
+            <button type="button" id="clear-cart-btn">Vider le panier</button>
+        </section>
+
+        <section>
+            <h2>Finaliser la commande</h2>
+            <form id="order-form">
+                <label for="pickup-at">Date et heure de retrait</label>
+                <input type="datetime-local" id="pickup-at" required>
+
+                <button type="submit">Commander</button>
+            </form>
+            <p id="order-error" class="error-msg"></p>
+            <p id="order-success"></p>
+        </section>
+
+        <template id="cart-item-template">
+            <article class="card">
+                <h3 class="item-name"></h3>
+                <p>Prix unitaire : <span class="item-price"></span> €</p>
+                <p>
+                    Quantité :
+                    <button type="button" class="decrease-btn">-</button>
+                    <span class="item-quantity"></span>
+                    <button type="button" class="increase-btn">+</button>
+                </p>
+                <button type="button" class="remove-btn">Retirer</button>
+            </article>
+        </template>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart-storage.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+
+</html>

@@ -47,6 +47,14 @@ async function loadProducts() {
                 deleteProduct(product.id, product.name);
             });
 
+            const addToCartBtn = clone.querySelector(".add-to-cart-btn");
+            if (!product.is_available || product.quantity <= 0) {
+                addToCartBtn.disabled = true;
+            }
+            addToCartBtn.addEventListener("click", () => {
+                addToCart("products", product);
+            });
+            
             productsList.appendChild(clone);
         }
 
