@@ -185,27 +185,8 @@ async function loadAllOrders() {
     adminOrdersList.innerHTML = "";
 
     try {
-        // const orders = await apiRequest("/orders");
-        const orders = [
-            {
-                id: 14,
-                user_id: 3,
-                status: "pending",
-                pickup_at: "2026-11-29T11:30:00Z",
-                total: 11.0,
-                menus: [{ name: "Menu Classique", quantity: 1 }],
-                products: [{ name: "Sandwich Poulet", quantity: 1 }]
-            },
-            {
-                id: 15,
-                user_id: 7,
-                status: "ready",
-                pickup_at: "2026-11-29T12:00:00Z",
-                total: 3.5,
-                menus: [],
-                products: [{ name: "Cookie", quantity: 2 }]
-            }
-        ];
+        const orders = await apiRequest("/orders");
+
         if (orders.length === 0) {
             adminOrdersList.textContent = "Aucune commande enregistrée.";
             return;
