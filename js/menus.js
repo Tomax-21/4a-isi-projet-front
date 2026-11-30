@@ -104,6 +104,14 @@ async function loadMenus(filterDate = "") {
                 deleteMenu(menu.id, menu.name);
             });
 
+            const addToCartBtn = clone.querySelector(".add-to-cart-btn");
+            if (!menu.is_available) {
+                addToCartBtn.disabled = true;
+            }
+            addToCartBtn.addEventListener("click", () => {
+                addToCart("menus", menu);
+            });
+            
             menusList.appendChild(clone);
         }
 

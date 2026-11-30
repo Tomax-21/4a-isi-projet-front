@@ -12,6 +12,11 @@ const closuresError = document.getElementById("closures-error");
 const closuresList = document.getElementById("closures-list");
 const closureTemplate = document.getElementById("closure-template");
 
+const adminOrdersError = document.getElementById("admin-orders-error");
+const adminOrdersList = document.getElementById("admin-orders-list");
+const adminOrderTemplate = document.getElementById("admin-order-template");
+
+
 async function loadClosures() {
     closuresError.textContent = "";
     closuresList.innerHTML = "";
@@ -101,6 +106,7 @@ async function loadUsers() {
 
             clone.querySelector(".user-username").textContent = user.username;
             clone.querySelector(".user-role").textContent = user.role;
+            clone.querySelector(".user-id").textContent = user.id;
 
             const statusEl = clone.querySelector(".user-status");
             const toggleBtn = clone.querySelector(".toggle-block-btn");
@@ -129,10 +135,10 @@ async function toggleBlockUser(user) {
 
     let action;
 
-    if (newBlockedState){
+    if (newBlockedState) {
         action = "bannir"
     }
-    else{
+    else {
         action = "débannir"
     }
 
@@ -152,5 +158,85 @@ async function toggleBlockUser(user) {
     }
 }
 
+const ORDER_STATUSES = [
+    { value: "pending", label: "En attente" },
+    { value: "ready", label: "Prête" },
+    { value: "picked_up", label: "Récupérée" },
+    { value: "cancelled", label: "Annulée" },
+    { value: "not_honored", label: "Non honorée" }
+];
+
+function formatOrderItems(order) {
+    const itemsText = [];
+
+    for (const menu of order.menus) {
+        itemsText.push(menu.quantity + "x " + menu.name);
+    }
+
+    for (const product of order.products) {
+        itemsText.push(product.quantity + "x " + product.name);
+    }
+
+    return itemsText.join(", ");
+}
+
+async function loadAllOrders() {
+    adminOrdersError.textContent = "";
+    adminOrdersList.innerHTML = "";
+
+    try {
+        const orders = await apiRequest("/orders");
+
+        if (orders.length === 0) {
+            adminOrdersList.textContent = "Aucune commande enregistrée.";
+            return;
+        }
+
+        for (const order of orders) {
+            const clone = adminOrderTemplate.content.cloneNode(true);
+
+            clone.querySelector(".order-id").textContent = order.id;
+            clone.querySelector(".order-user-id").textContent = order.user_id;
+            clone.querySelector(".order-pickup").textContent = new Date(order.pickup_at).toLocaleString("fr-FR");
+            clone.querySelector(".order-items").textContent = formatOrderItems(order);
+            clone.querySelector(".order-total").textContent = order.total.toFixed(2);
+
+            const statusSelect = clone.querySelector(".order-status-select");
+
+            for (const statusOption of ORDER_STATUSES) {
+                const option = document.createElement("option");
+                option.value = statusOption.value;
+                option.textContent = statusOption.label;
+                if (order.status === statusOption.value) {
+                    option.selected = true;
+                }
+                statusSelect.appendChild(option);
+            }
+
+            statusSelect.addEventListener("change", () => {
+                updateOrderStatus(order.id, statusSelect.value);
+            });
+
+            adminOrdersList.appendChild(clone);
+        }
+    } catch (error) {
+        adminOrdersError.textContent = error.message;
+    }
+}
+
+async function updateOrderStatus(orderId, newStatus) {
+    adminOrdersError.textContent = "";
+
+    try {
+        await apiRequest("/orders/" + orderId + "/status", "PATCH", {
+            status: newStatus
+        });
+    } catch (error) {
+        await loadAllOrders();
+        adminOrdersError.textContent = error.message;
+    }
+}
+
+loadAllOrders();
 loadClosures();
 loadUsers();
